@@ -4,6 +4,9 @@ on:
     types: [labeled]
   workflow_dispatch:
 
+engine:
+  model: gpt-4.1-mini
+
 permissions:
   contents: read
   issues: read
@@ -32,10 +35,10 @@ safe-outputs:
 
 If triggered by an issue label event and the label is not `agent-task`, stop immediately without making changes.
 
-Otherwise, read the target GitHub issue (`#1` if triggered via `workflow_dispatch`) and implement the requested change cleanly.
+Otherwise, read GitHub issue `#1` (or the triggering issue) and implement the requested TUnit tests for `src/Hackmum.Bethuya.Core/ValueObjects/CommunityIds.cs`.
 
 ## Repository Rules (`CLAUDE.md`)
 1. Add the work item to `tasks/todo.md` before writing code.
-2. Use **TUnit** only (`[Test]`, `await Assert.That(...)`) — never xUnit or NUnit.
-3. Use file-scoped namespaces, primary constructors, and follow `DecisionTests.cs` conventions.
-4. Run `dotnet test tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj -v minimal` and verify **0 warnings** (`TreatWarningsAsErrors` is enabled) and **0 test failures** before emitting the pull request.
+2. Use **TUnit** only (`[Test]`, `await Assert.That(...)`, `Assert.Throws<Vogen.ValueObjectValidationException>(...)`) — never xUnit or NUnit.
+3. Use file-scoped namespaces and match `tests/Hackmum.Bethuya.Tests/Domain/DecisionTests.cs`.
+4. If `dotnet` is installed in the sandbox, run `dotnet test tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj -v minimal` and verify 0 warnings and 0 failures; otherwise verify C# 14 / TUnit syntax carefully before creating the pull request so CI passes with zero warnings (`TreatWarningsAsErrors` is enabled).
