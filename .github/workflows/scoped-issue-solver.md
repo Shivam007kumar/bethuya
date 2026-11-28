@@ -14,10 +14,18 @@ permissions:
 
 network: defaults
 
+steps:
+  - name: Setup .NET 10
+    uses: actions/setup-dotnet@v4
+    with:
+      dotnet-version: '10.0.x'
+  - name: Pre-restore NuGet packages
+    run: dotnet restore tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj
+
 tools:
   edit:
   bash:
-    - "dotnet test tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj -v minimal"
+    - "dotnet test tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj --no-restore -v minimal"
     - "dotnet test:*"
     - "dotnet build:*"
     - "git status"
@@ -35,10 +43,11 @@ safe-outputs:
 
 If triggered by an issue label event and the label is not `agent-task`, stop immediately without making changes.
 
-Otherwise, read GitHub issue `#1` (or the triggering issue) and implement the requested TUnit tests for `src/Hackmum.Bethuya.Core/ValueObjects/CommunityIds.cs`.
+Otherwise, implement TUnit validation tests for every ValueObject in `src/Hackmum.Bethuya.Core/ValueObjects/CommunityIds.cs` (tracking Issue `#1`).
 
-## Repository Rules (`CLAUDE.md`)
-1. Add the work item to `tasks/todo.md` before writing code.
-2. Use **TUnit** only (`[Test]`, `await Assert.That(...)`, `Assert.Throws<Vogen.ValueObjectValidationException>(...)`) — never xUnit or NUnit.
-3. Use file-scoped namespaces and match `tests/Hackmum.Bethuya.Tests/Domain/DecisionTests.cs`.
-4. If `dotnet` is installed in the sandbox, run `dotnet test tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj -v minimal` and verify 0 warnings and 0 failures; otherwise verify C# 14 / TUnit syntax carefully before creating the pull request so CI passes with zero warnings (`TreatWarningsAsErrors` is enabled).
+## Step-by-Step Execution
+1. Read `src/Hackmum.Bethuya.Core/ValueObjects/CommunityIds.cs`, `tests/Hackmum.Bethuya.Tests/Domain/DecisionTests.cs`, and `tasks/todo.md`.
+2. Append the task item to `tasks/todo.md` before writing test code (`CLAUDE.md` requirement).
+3. Create `tests/Hackmum.Bethuya.Tests/Domain/CommunityIdsTests.cs` using **TUnit** only (`[Test]`, `await Assert.That(...)`, `Assert.Throws<Vogen.ValueObjectValidationException>(...)`) and file-scoped namespaces matching `DecisionTests.cs`. Test both valid creation (`From(...)`) and invalid/empty input rejection for each ValueObject.
+4. Run `dotnet test tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj --no-restore -v minimal` and fix any compiler warnings or test failures (`TreatWarningsAsErrors` is enabled).
+5. Call `create_pull_request` with title `"Add TUnit validation tests for CommunityIds ValueObjects"` and body `"Closes #1"`. Do not call `report_incomplete`.
