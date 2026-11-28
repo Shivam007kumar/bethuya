@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 engine:
-  model: gpt-4o-mini
+  id: copilot
 
 permissions:
   contents: read
