@@ -44,11 +44,13 @@ safe-outputs:
 
 If triggered by an issue label event and the label is not `agent-task`, stop immediately without making changes.
 
-Otherwise, implement TUnit validation tests for every ValueObject in `src/Hackmum.Bethuya.Core/ValueObjects/CommunityIds.cs` (tracking Issue `#1`).
+If triggered manually with no issue, do nothing and finish with a no-op message.
 
-## Step-by-Step Execution
-1. Read `src/Hackmum.Bethuya.Core/ValueObjects/CommunityIds.cs`, `tests/Hackmum.Bethuya.Tests/Domain/DecisionTests.cs`, and `tasks/todo.md`.
-2. Append the task item to `tasks/todo.md` before writing test code (`CLAUDE.md` requirement).
-3. Create `tests/Hackmum.Bethuya.Tests/Domain/CommunityIdsTests.cs` using **TUnit** only (`[Test]`, `await Assert.That(...)`, `Assert.Throws<Vogen.ValueObjectValidationException>(...)`) and file-scoped namespaces matching `DecisionTests.cs`. Test both valid creation (`From(...)`) and invalid/empty input rejection for each ValueObject.
-4. Run `dotnet test tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj --no-restore -v minimal` and fix any compiler warnings or test failures (`TreatWarningsAsErrors` is enabled).
-5. Call `create_pull_request` with title `"Add TUnit validation tests for CommunityIds ValueObjects"` and body `"Closes #1"`. Do not call `report_incomplete`.
+Otherwise:
+1. Read the triggering issue (title, body, comments), `CLAUDE.md` and `tasks/todo.md`.
+2. Append a task line for this issue to `tasks/todo.md` before writing code.
+3. Make the smallest change that resolves the issue.
+4. Run `dotnet build` and `dotnet test` on tests/Hackmum.Bethuya.Tests/Hackmum.Bethuya.Tests.csproj.
+5. Open a pull request whose description says "Fixes #<issue number>" and notes the test results.
+
+If the issue is unclear or the fix would be large, comment on the issue instead of guessing.
