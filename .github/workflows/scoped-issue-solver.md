@@ -6,7 +6,7 @@ on:
 
 engine:
   id: copilot
-  model: gpt-5-mini
+  model: claude-sonnet-5.5
 
 permissions:
   contents: read
