@@ -6,7 +6,7 @@ on:
 
 engine:
   id: copilot
-  model: claude-sonnet-5.5
+  model: claude-haiku-5.5
 
 permissions:
   contents: read
