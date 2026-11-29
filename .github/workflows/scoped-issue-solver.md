@@ -6,7 +6,7 @@ on:
 
 engine:
   id: copilot
-  model: claude-haiku-5.5
+  model: gpt-4.1
 
 permissions:
   contents: read
